@@ -1,0 +1,10 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.local.*
+
+# Real listings and emails never enter the repo
+real-listings/
+
+.idea/
