@@ -40,34 +40,97 @@
         "not_stated"
       ]
     },
-    "suspicions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "enum": [
-              "type",
-              "share",
-              "access",
-              "other"
-            ]
+    "checks": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
           },
-          "quote": {
-            "type": "string"
-          },
-          "explanation": {
-            "type": "string"
-          }
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
         },
-        "required": [
-          "code",
-          "quote",
-          "explanation"
-        ],
-        "additionalProperties": false
-      }
+        "share": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "other": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "share",
+        "access",
+        "other"
+      ],
+      "additionalProperties": false
     },
     "description": {
       "type": "string"
@@ -76,7 +139,7 @@
   "required": [
     "fields",
     "category",
-    "suspicions",
+    "checks",
     "description"
   ],
   "additionalProperties": false
