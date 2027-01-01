@@ -35,10 +35,12 @@ class FetcherTest {
 
     private final List<URI> requests = new ArrayList<>();
 
+    private URI redirect;
+
     private Fetcher fetcher(int status, String page) {
         return new Fetcher(uri -> {
             requests.add(uri);
-            return new Fetcher.Response(status, page.getBytes(StandardCharsets.UTF_8));
+            return new Fetcher.Response(redirect == null ? uri : redirect, status, page.getBytes(StandardCharsets.UTF_8));
         }, duration -> {
         }, directory);
     }
@@ -66,6 +68,13 @@ class FetcherTest {
     @Test
     void marksARemovedListing() throws Exception {
         assertTrue(fetcher(200, "<title>Strona błędu 404 - x</title>").fetch(LISTING).removed());
+    }
+
+    @Test
+    void treatsARedirectToAnOfferListAsRemoved() throws Exception {
+        redirect = URI.create("https://miasto.nieruchomosci-online.pl/dzialki,sprzedaz/");
+
+        assertTrue(fetcher(200, "<title>Działki na sprzedaż</title>").fetch(LISTING).removed());
     }
 
     @Test

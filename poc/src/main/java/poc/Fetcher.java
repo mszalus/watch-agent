@@ -15,6 +15,8 @@ final class Fetcher {
 
     private static final Pattern LISTING_URL =
             Pattern.compile("https://[a-z0-9-]+\\.nieruchomosci-online\\.pl/\\S+/\\d+\\.html");
+    private static final Pattern OFFER_LIST_URL =
+            Pattern.compile("https://[a-z0-9-]+\\.nieruchomosci-online\\.pl/(dzialki|mieszkania)[^/]*/");
     private static final String PICTURE_HOST = "https://i.st-nieruchomosci-online.pl/";
     private static final Duration BEFORE_PAGE = Duration.ofSeconds(5);
     private static final Duration BEFORE_PICTURE = Duration.ofSeconds(1);
@@ -27,7 +29,7 @@ final class Fetcher {
         void sleep(Duration duration) throws InterruptedException;
     }
 
-    record Response(int status, byte[] body) {
+    record Response(URI uri, int status, byte[] body) {
     }
 
     /** The portal answered with something other than a page or picture. */
@@ -70,7 +72,8 @@ final class Fetcher {
         pause.sleep(BEFORE_PAGE);
         Response response = web.get(URI.create(listing.url()));
         String html = new String(response.body(), StandardCharsets.UTF_8);
-        boolean gone = response.status() == 404 || response.status() == 410;
+        boolean gone = response.status() == 404 || response.status() == 410
+                || OFFER_LIST_URL.matcher(response.uri().toString()).matches();
         if (gone) {
             html = "<title>Strona błędu 404</title>";
         } else if (response.status() != 200 || !(ListingPage.isListing(html) || ListingPage.isRemoved(html))) {

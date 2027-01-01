@@ -103,7 +103,7 @@ public final class Main {
             HttpResponse<byte[]> response = client.send(
                     HttpRequest.newBuilder(uri).header("User-Agent", "watch-agent-poc/0.1").timeout(TIMEOUT).build(),
                     HttpResponse.BodyHandlers.ofByteArray());
-            return new Fetcher.Response(response.statusCode(), response.body());
+            return new Fetcher.Response(response.uri(), response.statusCode(), response.body());
         };
     }
 
