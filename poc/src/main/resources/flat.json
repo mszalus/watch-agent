@@ -1,0 +1,170 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "claimed_kind": {
+          "type": "string"
+        },
+        "rooms_claimed": {
+          "type": "string"
+        },
+        "rooms_in_text": {
+          "type": "string"
+        },
+        "floors": {
+          "type": "string"
+        },
+        "ownership": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claimed_kind",
+        "rooms_claimed",
+        "rooms_in_text",
+        "floors",
+        "ownership"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "flat_in_block",
+        "flat_in_house",
+        "two_level_flat",
+        "terraced_house",
+        "detached_house",
+        "semi_detached_half",
+        "semi_detached_quarter",
+        "other",
+        "not_stated"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "rooms": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "share": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "extra_cost": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "contradiction": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "rooms",
+        "share",
+        "extra_cost",
+        "contradiction"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fields",
+    "category",
+    "checks",
+    "description"
+  ],
+  "additionalProperties": false
+}

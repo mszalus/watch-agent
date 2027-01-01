@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "type",
+              "rooms",
+              "share",
+              "access",
+              "extra_cost",
+              "contradiction"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "real": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "reason",
+          "real"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "verdicts"
+  ],
+  "additionalProperties": false
+}

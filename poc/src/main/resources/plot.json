@@ -1,0 +1,167 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "zoning": {
+          "type": "string"
+        },
+        "building_permission": {
+          "type": "string"
+        },
+        "road_access": {
+          "type": "string"
+        },
+        "utilities": {
+          "type": "string"
+        },
+        "ownership": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "zoning",
+        "building_permission",
+        "road_access",
+        "utilities",
+        "ownership"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "building",
+        "agricultural",
+        "recreational",
+        "mixed",
+        "other",
+        "not_stated"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "share": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "extra_cost": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "contradiction": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "share",
+        "access",
+        "extra_cost",
+        "contradiction"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fields",
+    "category",
+    "checks",
+    "description"
+  ],
+  "additionalProperties": false
+}
