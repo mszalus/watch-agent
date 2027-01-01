@@ -1,5 +1,6 @@
 package poc;
 
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,8 +38,16 @@ record Assessment(Map<String, String> fields, String category, Map<String, Check
         String text = normalized(listing);
         return suspicions().stream()
                 .map(suspicion -> normalized(suspicion.quote()))
-                .filter(quote -> quote.isEmpty() || !text.contains(quote))
+                .filter(quote -> !containsEveryPassage(text, quote))
                 .count();
+    }
+
+    private static boolean containsEveryPassage(String text, String quote) {
+        List<String> passages = Arrays.stream(quote.split("\\.{3}|\u2026"))
+                .map(String::strip)
+                .filter(passage -> !passage.isEmpty())
+                .toList();
+        return !passages.isEmpty() && passages.stream().allMatch(text::contains);
     }
 
     private static String normalized(String text) {
