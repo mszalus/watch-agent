@@ -6,7 +6,8 @@ Check the listing for each of the codes below, one by one. Mark a code present o
 - type: the property is presented as a different kind than it is. For example: a terraced house presented as a detached house; a quarter of a semi-detached house presented as a half; a two-level flat presented as a terraced house; a flat in a house presented as a flat in a block; a flat in a block presented as a house.
 - rooms: there are fewer real rooms than claimed, for example a garage counted as a room.
 - share: a share in a property is sold as if it were a separate unit.
-- other: only one of these two, and only when no code above covers it: the listing contradicts itself about a fact; or a condition changes what is sold or what the buyer must pay, such as a compulsory extra purchase left out of the price. Praise, vague or ordinary sales wording, something a buyer might merely misread and a drawback the listing states openly are not suspicions.
+- extra_cost: the buyer must pay for something that the asking price leaves out, such as a compulsory garage or a share in a road.
+- contradiction: the listing states two things about the same fact that cannot both be true. Praise, vague sales wording and a drawback stated openly are not contradictions.
 
 For every code, first say in one English sentence what the listing shows about it, then whether it is present. A present code quotes the passage it is based on, copied character for character from the listing; otherwise the quote is empty. Most listings are honest in most respects, so absent is the usual answer. Missing information alone does not make a code present.
 

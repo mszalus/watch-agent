@@ -6,7 +6,8 @@ Check the listing for each of the codes below, one by one. Mark a code present o
 - type: it is not a building plot as claimed, for example farmland or unclear permission to build.
 - share: a share in a plot or in a road is presented as sole ownership.
 - access: there is no legal road access or no utilities, despite what the listing implies.
-- other: only one of these two, and only when no code above covers it: the listing contradicts itself about a fact; or a condition changes what is sold or what the buyer must pay, such as a compulsory extra purchase left out of the price. Praise, vague or ordinary sales wording, something a buyer might merely misread and a drawback the listing states openly are not suspicions.
+- extra_cost: the buyer must pay for something that the asking price leaves out, such as a compulsory garage or a share in a road.
+- contradiction: the listing states two things about the same fact that cannot both be true. Praise, vague sales wording and a drawback stated openly are not contradictions.
 
 For every code, first say in one English sentence what the listing shows about it, then whether it is present. A present code quotes the passage it is based on, copied character for character from the listing; otherwise the quote is empty. Most listings are honest in most respects, so absent is the usual answer. Missing information alone does not make a code present.
 

@@ -103,7 +103,27 @@
           ],
           "additionalProperties": false
         },
-        "other": {
+        "extra_cost": {
+          "type": "object",
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "explanation",
+            "present",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "contradiction": {
           "type": "object",
           "properties": {
             "explanation": {
@@ -128,7 +148,8 @@
         "type",
         "share",
         "access",
-        "other"
+        "extra_cost",
+        "contradiction"
       ],
       "additionalProperties": false
     },

@@ -116,7 +116,8 @@ public final class Classify {
                 .append("|---|---|---|---|---|---|---|\n");
         for (String kind : List.of("flat", "plot")) {
             List<String> codes = kind.equals("flat")
-                    ? List.of("type", "rooms", "share", "other") : List.of("type", "share", "access", "other");
+                    ? List.of("type", "rooms", "share", "extra_cost", "contradiction")
+                    : List.of("type", "share", "access", "extra_cost", "contradiction");
             for (String code : codes) {
                 answers.forEach((name, answered) -> {
                     Score score = Score.NONE;
