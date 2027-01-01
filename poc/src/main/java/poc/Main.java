@@ -11,9 +11,15 @@ import jakarta.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +31,8 @@ import java.util.stream.Stream;
 
 public final class Main {
 
+    private static final int FETCH_LIMIT = 50;
+    private static final Duration TIMEOUT = Duration.ofSeconds(30);
     private static final Pattern ANNOUNCED_MANY = Pattern.compile("^(\\d+) now");
 
     public static void main(String[] args) throws Exception {
@@ -53,13 +61,55 @@ public final class Main {
                 }
             }
         }
-        new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
-                .writeValue(Path.of("real-listings", "listings.json").toFile(), listings.values());
+        save("listings.json", listings.values());
 
         System.out.printf("alerts: %d, other emails: %d, alerts whose subject count differs: %d%n",
                 alerts, others, miscounted);
         report("flats", listings.values().stream().filter(listing -> !isPlot(listing)).toList());
         report("plots", listings.values().stream().filter(Main::isPlot).toList());
+        fetchNewest(listings.values());
+    }
+
+    private static void fetchNewest(Collection<Listing> listings) throws IOException, InterruptedException {
+        Fetcher fetcher = new Fetcher(web(), Thread::sleep, Path.of("real-listings"));
+        List<Listing> newest = listings.stream()
+                .filter(listing -> !listing.suggested())
+                .sorted(Comparator.comparingLong((Listing listing) -> Long.parseLong(listing.id())).reversed())
+                .limit(FETCH_LIMIT)
+                .toList();
+        List<Fetcher.Fetched> fetched = new ArrayList<>();
+        try {
+            for (Listing listing : newest) {
+                fetched.add(fetcher.fetch(listing));
+            }
+        } catch (Fetcher.Refused refused) {
+            System.out.println("stopped, " + refused.getMessage());
+        }
+        save("full.json", fetched);
+        List<Fetcher.Fetched> live = fetched.stream().filter(result -> !result.removed()).toList();
+        System.out.printf("fetched: %d of %d, removed: %d, with description: %d, with pictures: %d, pictures: %d%n",
+                fetched.size(), newest.size(), fetched.size() - live.size(),
+                live.stream().filter(result -> !result.page().description().isEmpty()).count(),
+                live.stream().filter(result -> !result.pictureFiles().isEmpty()).count(),
+                live.stream().mapToInt(result -> result.pictureFiles().size()).sum());
+    }
+
+    private static Fetcher.Web web() {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .connectTimeout(TIMEOUT)
+                .build();
+        return uri -> {
+            HttpResponse<byte[]> response = client.send(
+                    HttpRequest.newBuilder(uri).header("User-Agent", "watch-agent-poc/0.1").timeout(TIMEOUT).build(),
+                    HttpResponse.BodyHandlers.ofByteArray());
+            return new Fetcher.Response(response.statusCode(), response.body());
+        };
+    }
+
+    private static void save(String name, Object content) throws IOException {
+        new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
+                .writeValue(Path.of("real-listings", name).toFile(), content);
     }
 
     private static boolean isPlot(Listing listing) {
