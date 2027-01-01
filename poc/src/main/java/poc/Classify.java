@@ -200,8 +200,9 @@ public final class Classify {
             case "opus" -> claude("claude-opus-5-6", OutputConfig.Effort.MEDIUM, 4, 20);
             case "sonnet" -> claude("claude-sonnet-5-6", OutputConfig.Effort.MEDIUM, 2, 10);
             case "haiku" -> claude("claude-haiku-5-5", OutputConfig.Effort.MEDIUM, 0.10, 0.50);
-            case "qwen" -> new LocalModel("qwen3.6-35b-a3b");
-            case "bielik" -> new LocalModel("bielik-11b");
+            case "qwen" -> new LocalModel("qwen3.6-35b-a3b", false);
+            case "qwen-think" -> new LocalModel("qwen3.6-35b-a3b", true);
+            case "bielik" -> new LocalModel("bielik-11b", false);
             default -> throw new IllegalArgumentException("unknown model: " + name);
         };
     }

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /** A model served by a local llama-server through its OpenAI-compatible API. */
-record LocalModel(String name) implements Model {
+record LocalModel(String name, boolean thinking) implements Model {
 
     private static final URI ENDPOINT = URI.create("http://127.0.0.1:8080/v1/chat/completions");
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -28,15 +28,15 @@ record LocalModel(String name) implements Model {
                         Map.of("role", "user", "content", input)),
                 "response_format", Map.of("type", "json_schema",
                         "json_schema", Map.of("name", "assessment", "strict", true, "schema", schema)),
-                "chat_template_kwargs", Map.of("enable_thinking", false),
+                "chat_template_kwargs", Map.of("enable_thinking", thinking),
                 "temperature", 0,
-                "max_tokens", 4000));
+                "max_tokens", thinking ? 16000 : 4000));
 
         long start = System.nanoTime();
         HttpResponse<String> response = HttpClient.newHttpClient().send(
                 HttpRequest.newBuilder(ENDPOINT)
                         .header("Content-Type", "application/json")
-                        .timeout(Duration.ofMinutes(10))
+                        .timeout(Duration.ofMinutes(20))
                         .POST(HttpRequest.BodyPublishers.ofByteArray(body))
                         .build(),
                 HttpResponse.BodyHandlers.ofString());
