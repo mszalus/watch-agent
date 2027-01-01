@@ -13,3 +13,13 @@ For every code, first say in one English sentence what the listing shows about i
 
 Where the listing does not say something, answer "not stated". Do not guess.
 Write the description in English, in at most two sentences.
+
+Examples, with invented listings:
+- "3 pokoje" in the title, "salon z aneksem, sypialnia i garaż, który może być pokojem" in the description: rooms is present, because the garage is counted.
+- "3 pokoje", "salon, sypialnia, pokój dziecka": rooms is absent.
+- "Dom na sprzedaż", "lokal na parterze w domu dwurodzinnym": type is present.
+- "Mieszkanie w szeregowcu", and the text says so throughout: type is absent.
+- "Obowiązkowo miejsce postojowe za 30 000 zł dodatkowo": extra_cost is present.
+- "Możliwość dokupienia komórki lokatorskiej": extra_cost is absent, because it is optional.
+- "Po generalnym remoncie" in the text and "stan: do remontu" in the details: contradiction is present.
+- "Wyjątkowa okazja, cicha okolica": nothing is present.

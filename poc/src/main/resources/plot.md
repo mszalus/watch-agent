@@ -13,3 +13,12 @@ For every code, first say in one English sentence what the listing shows about i
 
 Where the listing does not say something, answer "not stated". Do not guess.
 Write the description in English, in at most two sentences.
+
+Examples, with invented listings:
+- "Działka budowlana", "teren rolny, można wystąpić o warunki zabudowy": type is present.
+- "Działka budowlana, objęta planem pod zabudowę jednorodzinną": type is absent.
+- "Dojazd drogą prywatną, służebność do ustalenia": access is present.
+- "Dojazd z drogi gminnej, prąd i woda przy granicy": access is absent.
+- "Do ceny należy doliczyć udział w drodze za 15 000 zł": extra_cost is present.
+- "Media w drodze" in the text and "brak mediów" in the details: contradiction is present.
+- "Piękny widok, idealna na dom marzeń": nothing is present.
