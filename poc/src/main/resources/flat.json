@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "claimed_kind": {
+          "type": "string"
+        },
+        "rooms_claimed": {
+          "type": "string"
+        },
+        "rooms_in_text": {
+          "type": "string"
+        },
+        "floors": {
+          "type": "string"
+        },
+        "ownership": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claimed_kind",
+        "rooms_claimed",
+        "rooms_in_text",
+        "floors",
+        "ownership"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "flat_in_block",
+        "flat_in_house",
+        "two_level_flat",
+        "terraced_house",
+        "detached_house",
+        "semi_detached_half",
+        "semi_detached_quarter",
+        "other",
+        "not_stated"
+      ]
+    },
+    "suspicions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "type",
+              "rooms",
+              "share",
+              "other"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "quote",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fields",
+    "category",
+    "suspicions",
+    "description"
+  ],
+  "additionalProperties": false
+}

@@ -13,6 +13,7 @@ repositories {
 }
 
 dependencies {
+    implementation 'com.anthropic:anthropic-java:3.24.0'
     implementation 'org.eclipse.angus:angus-mail:2.0.5'
     implementation 'org.jsoup:jsoup:1.24.1'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
@@ -35,5 +36,12 @@ application {
 }
 
 tasks.named('run') {
+    workingDir = rootDir.parentFile
+}
+
+tasks.register('classify', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'poc.Classify'
+    jvmArgs '-Dstdout.encoding=UTF-8'
     workingDir = rootDir.parentFile
 }
