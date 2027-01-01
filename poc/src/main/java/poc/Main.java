@@ -31,7 +31,7 @@ import java.util.stream.Stream;
 
 public final class Main {
 
-    private static final int FETCH_LIMIT = 50;
+    private static final int COMPLETE_PER_TYPE = 25;
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
     private static final Pattern ANNOUNCED_MANY = Pattern.compile("^(\\d+) now");
 
@@ -75,20 +75,31 @@ public final class Main {
         List<Listing> newest = listings.stream()
                 .filter(listing -> !listing.suggested())
                 .sorted(Comparator.comparingLong((Listing listing) -> Long.parseLong(listing.id())).reversed())
-                .limit(FETCH_LIMIT)
                 .toList();
         List<Fetcher.Fetched> fetched = new ArrayList<>();
         try {
-            for (Listing listing : newest) {
-                fetched.add(fetcher.fetch(listing));
+            for (boolean plots : new boolean[]{false, true}) {
+                int complete = 0;
+                for (Listing listing : newest.stream().filter(listing -> isPlot(listing) == plots).toList()) {
+                    if (complete == COMPLETE_PER_TYPE) {
+                        break;
+                    }
+                    Fetcher.Fetched result = fetcher.fetch(listing);
+                    fetched.add(result);
+                    if (!result.removed()) {
+                        complete++;
+                    }
+                }
             }
         } catch (Fetcher.Refused refused) {
             System.out.println("stopped, " + refused.getMessage());
         }
         save("full.json", fetched);
         List<Fetcher.Fetched> live = fetched.stream().filter(result -> !result.removed()).toList();
-        System.out.printf("fetched: %d of %d, removed: %d, with description: %d, with pictures: %d, pictures: %d%n",
-                fetched.size(), newest.size(), fetched.size() - live.size(),
+        System.out.printf("requested: %d, removed: %d, complete flats: %d, complete plots: %d, with description: %d, with pictures: %d, pictures: %d%n",
+                fetched.size(), fetched.size() - live.size(),
+                live.stream().filter(result -> !isPlot(result.listing())).count(),
+                live.stream().filter(result -> isPlot(result.listing())).count(),
                 live.stream().filter(result -> !result.page().description().isEmpty()).count(),
                 live.stream().filter(result -> !result.pictureFiles().isEmpty()).count(),
                 live.stream().mapToInt(result -> result.pictureFiles().size()).sum());
