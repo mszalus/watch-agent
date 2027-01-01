@@ -44,7 +44,7 @@ public final class Main {
         int others = 0;
         int miscounted = 0;
         try (Stream<Path> files = Files.list(emails)) {
-            for (Path file : files.sorted().toList()) {
+            for (Path file : files.filter(Main::isParsable).sorted().toList()) {
                 MimeMessage message = read(file);
                 List<Listing> found = AlertParser.parse(html(message));
                 if (found.isEmpty()) {
@@ -93,8 +93,9 @@ public final class Main {
             }
         } catch (Fetcher.Refused refused) {
             System.out.println("stopped, " + refused.getMessage());
+        } finally {
+            save("full.json", fetched);
         }
-        save("full.json", fetched);
         List<Fetcher.Fetched> live = fetched.stream().filter(result -> !result.removed()).toList();
         System.out.printf("requested: %d, removed: %d, complete flats: %d, complete plots: %d, with description: %d, with pictures: %d, pictures: %d%n",
                 fetched.size(), fetched.size() - live.size(),
@@ -121,6 +122,10 @@ public final class Main {
     private static void save(String name, Object content) throws IOException {
         new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
                 .writeValue(Path.of("real-listings", name).toFile(), content);
+    }
+
+    private static boolean isParsable(Path email) {
+        return email.getFileName().toString().startsWith("nieruchomosci-online.pl-");
     }
 
     private static boolean isPlot(Listing listing) {

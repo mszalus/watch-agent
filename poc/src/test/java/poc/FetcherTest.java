@@ -78,6 +78,22 @@ class FetcherTest {
     }
 
     @Test
+    void refusesAnOfferListThatAnswersWithAnError() {
+        redirect = URI.create("https://miasto.nieruchomosci-online.pl/dzialki,sprzedaz/");
+
+        assertThrows(Fetcher.Refused.class, () -> fetcher(429, "").fetch(LISTING));
+    }
+
+    @Test
+    void skipsAPictureThatIsGone() throws Exception {
+        Fetcher fetcher = new Fetcher(uri -> new Fetcher.Response(uri, uri.toString().equals(PICTURE) ? 410 : 200,
+                PAGE.getBytes(StandardCharsets.UTF_8)), duration -> {
+        }, directory);
+
+        assertEquals(List.of(), fetcher.fetch(LISTING).pictureFiles());
+    }
+
+    @Test
     void refusesAnErrorStatusAndAnUnknownPage() {
         assertThrows(Fetcher.Refused.class, () -> fetcher(403, PAGE).fetch(LISTING));
         assertThrows(Fetcher.Refused.class, () -> fetcher(200, "<title>Captcha</title>").fetch(LISTING));

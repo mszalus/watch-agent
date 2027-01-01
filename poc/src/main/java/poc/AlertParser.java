@@ -23,23 +23,30 @@ final class AlertParser {
         boolean suggested = false;
         for (Element element : Jsoup.parse(html)
                 .select("table.width100procent, :containsOwn(" + SUGGESTIONS_HEADING + ")")) {
-            if (element.hasClass("width100procent")) {
-                listings.add(listing(element, suggested));
-            } else {
+            if (!element.hasClass("width100procent")) {
                 suggested = true;
+            } else if (isCard(element)) {
+                listings.add(listing(element, suggested));
             }
         }
         return listings;
+    }
+
+    private static boolean isCard(Element table) {
+        Element link = table.selectFirst("a:has(strong)");
+        return link != null && ID.matcher(link.attr("href").split("\\?")[0]).find()
+                && table.selectFirst("p") != null && table.selectFirst("span") != null;
     }
 
     private static Listing listing(Element card, boolean suggested) {
         Element link = card.selectFirst("a:has(strong)");
         String url = link.attr("href").split("\\?")[0];
         Matcher id = ID.matcher(url);
+        id.find();
         String priceAndArea = text(card.select("p").last());
         List<Element> spans = card.select("span");
         Double price = number(PRICE, priceAndArea);
-        return new Listing(id.find() ? id.group(1) : url, url, text(link), text(spans.getFirst()),
+        return new Listing(id.group(1), url, text(link), text(spans.getFirst()),
                 price == null ? null : price.intValue(), number(AREA, priceAndArea),
                 spans.size() > 1 ? details(text(spans.get(1))) : Map.of(), suggested);
     }

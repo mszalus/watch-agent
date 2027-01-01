@@ -72,8 +72,8 @@ final class Fetcher {
         pause.sleep(BEFORE_PAGE);
         Response response = web.get(URI.create(listing.url()));
         String html = new String(response.body(), StandardCharsets.UTF_8);
-        boolean gone = response.status() == 404 || response.status() == 410
-                || OFFER_LIST_URL.matcher(response.uri().toString()).matches();
+        boolean gone = isGone(response.status())
+                || response.status() == 200 && OFFER_LIST_URL.matcher(response.uri().toString()).matches();
         if (gone) {
             html = "<title>Strona błędu 404</title>";
         } else if (response.status() != 200 || !(ListingPage.isListing(html) || ListingPage.isRemoved(html))) {
@@ -82,6 +82,10 @@ final class Fetcher {
         Files.createDirectories(file.getParent());
         Files.writeString(file, html);
         return html;
+    }
+
+    private static boolean isGone(int status) {
+        return status == 404 || status == 410;
     }
 
     private List<String> pictures(String id, List<String> urls) throws IOException, InterruptedException {
@@ -95,7 +99,7 @@ final class Fetcher {
                 }
                 pause.sleep(BEFORE_PICTURE);
                 Response response = web.get(URI.create(url));
-                if (response.status() == 404) {
+                if (isGone(response.status())) {
                     continue;
                 }
                 if (response.status() != 200) {

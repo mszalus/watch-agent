@@ -45,6 +45,15 @@ class AlertParserTest {
     }
 
     @Test
+    void skipsLayoutTablesAndLinksWithoutAListingNumber() {
+        String html = "<table class=\"width100procent\"><tr><td>Newsletter</td></tr></table>"
+                + card("abc", "a", "1 zł 1 m²", "")
+                + card("222", "b", "1 zł 1 m²", "");
+
+        assertEquals(List.of("222"), AlertParser.parse(html).stream().map(Listing::id).toList());
+    }
+
+    @Test
     void leavesMissingFieldsEmpty() {
         Listing listing = AlertParser.parse(card("111", "a", "Zapytaj o cenę", "Rok budowy:&nbsp;")).getFirst();
 
