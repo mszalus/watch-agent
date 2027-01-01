@@ -13,7 +13,8 @@
               "rooms",
               "share",
               "access",
-              "other"
+              "extra_cost",
+              "contradiction"
             ]
           },
           "reason": {

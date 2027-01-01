@@ -26,12 +26,14 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 /**
- * Assesses the fetched listings with the models named as arguments. When Opus is among them,
+ * Assesses the fetched listings with the models named as arguments. A name ending in +recheck
+ * makes the model confirm each of its own suspicions in a second pass. When Opus is among them,
  * it also verifies every suspicion and reports each model's misses and false alarms.
  */
 public final class Classify {
 
     private static final String REFERENCE = "opus";
+    private static final String RECHECK = "+recheck";
     private static final Path DATA = Path.of("real-listings");
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
@@ -53,13 +55,22 @@ public final class Classify {
 
         Map<String, Map<Task, Answered>> answers = new LinkedHashMap<>();
         for (String name : names) {
-            Model model = model(name);
+            boolean recheck = name.endsWith(RECHECK);
+            String modelName = recheck ? name.substring(0, name.length() - RECHECK.length()) : name;
+            Model model = model(modelName);
             Map<Task, Answered> answered = new LinkedHashMap<>();
             for (Task task : tasks) {
-                Model.Reply reply = ask(model, name, task.id(), resource(task.kind() + ".md"), task.text(),
+                Model.Reply reply = ask(model, modelName, task.id(), resource(task.kind() + ".md"), task.text(),
                         schema(task.kind()));
-                if (reply != null) {
-                    answered.put(task, new Answered(JSON.readValue(reply.json(), Assessment.class), reply));
+                if (reply == null) {
+                    continue;
+                }
+                Answered answer = new Answered(JSON.readValue(reply.json(), Assessment.class), reply);
+                if (recheck && !answer.assessment().codes().isEmpty()) {
+                    answer = recheck(model, modelName, task, answer);
+                }
+                if (answer != null) {
+                    answered.put(task, answer);
                 }
             }
             answers.put(name, answered);
@@ -68,6 +79,22 @@ public final class Classify {
         if (names.contains(REFERENCE)) {
             report(tasks, answers);
         }
+    }
+
+    private static Answered recheck(Model model, String name, Task task, Answered first)
+            throws IOException, InterruptedException {
+        String input = "Listing:\n" + task.text() + "\nSuspicions:\n"
+                + JSON.writeValueAsString(first.assessment().suspicions());
+        Model.Reply reply = ask(model, name + RECHECK, task.id(), resource("recheck.md"), input, schema("judge"));
+        if (reply == null) {
+            return null;
+        }
+        Set<String> kept = JSON.readValue(reply.json(), Verdicts.class).verdicts().stream()
+                .filter(Verdict::real).map(Verdict::code).collect(Collectors.toSet());
+        Model.Reply before = first.reply();
+        return new Answered(first.assessment().keeping(kept), new Model.Reply(reply.json(),
+                before.inputTokens() + reply.inputTokens(), before.outputTokens() + reply.outputTokens(),
+                before.usd() + reply.usd(), before.seconds() + reply.seconds()));
     }
 
     private static void report(List<Task> tasks, Map<String, Map<Task, Answered>> answers)

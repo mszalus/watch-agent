@@ -1,5 +1,6 @@
 package poc;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -18,6 +19,14 @@ record Assessment(Map<String, String> fields, String category, Map<String, Check
                 .filter(check -> check.getValue().present())
                 .map(check -> new Suspicion(check.getKey(), check.getValue().quote(), check.getValue().explanation()))
                 .toList();
+    }
+
+    /** The same assessment with only the named codes left present. */
+    Assessment keeping(Set<String> codes) {
+        Map<String, Check> kept = new LinkedHashMap<>();
+        checks.forEach((code, check) -> kept.put(code,
+                new Check(check.explanation(), check.present() && codes.contains(code), check.quote())));
+        return new Assessment(fields, category, kept, description);
     }
 
     Set<String> codes() {

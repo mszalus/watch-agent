@@ -3,6 +3,7 @@ package poc;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -17,5 +18,15 @@ class AssessmentTest {
                 "type", new Assessment.Check("", false, "")), "");
 
         assertEquals(2, assessment.quotesMissingFrom("Opis: garaż jako czwarty\u00a0pokój."));
+    }
+
+    @Test
+    void keepsOnlyTheConfirmedCodes() {
+        Assessment assessment = new Assessment(Map.of(), "not_stated", Map.of(
+                "rooms", new Assessment.Check("", true, "a"),
+                "type", new Assessment.Check("", true, "b"),
+                "share", new Assessment.Check("", false, "")), "");
+
+        assertEquals(Set.of("rooms"), assessment.keeping(Set.of("rooms", "share")).codes());
     }
 }
